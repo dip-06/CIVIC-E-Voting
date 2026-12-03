@@ -1,0 +1,17 @@
+$env:DATABASE_URL = "postgresql://postgres:[xxxxxxxxxx]@db.rnabbqcxxxxxxx.supabase.co:54xx/postgres"
+.\venv\Scripts\python.exe -m uvicorn app.main:app --reload
+
+DROP TABLE IF EXISTS voters, otp_codes, ledger_entries, published_roots, spent_tokens CASCADE;
+
+//from re getting the votes
+
+Remove-Item "C:\Users\maina\OneDrive\Desktop\vs code\paradigmShift\tally_public_key.json"
+Remove-Item "C:\Users\maina\OneDrive\Desktop\vs code\paradigmShift\scripts\shares\*.json" -ErrorAction SilentlyContinue
+
+SELECT count(*) FROM ledger_entries;
+
+truncate table ledger_entries restart identity;
+delete from spent_tokens;
+delete from published_roots;
+delete from published_results;
+update voters set has_claimed_token=false, token_hash=null, has_voted=false, used_at=null;

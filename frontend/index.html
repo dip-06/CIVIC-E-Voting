@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CIVIC - Secure Voting Platform</title><link rel="stylesheet" href="style.css"></head>
+<body><header>
+ <div class="brand"><div class="brand-mark">C</div><div><div class="brand-name">CIVIC.</div><div class="brand-sub">VERIFIABLE ELECTIONS</div></div></div>
+ <div class="status-top" id="who">● DEMO ENVIRONMENT</div>
+</header>
+<div class="layout"><aside><div class="nav-label">Workspace</div><div class="nav-wrap" id="nav"></div><div class="aside-note"><b>Election integrity</b><br>Privacy by design. Identity and ballot records remain separate.</div></aside>
+<main><section id="home">
+ <div class="eyebrow">Election workspace / 001</div><h1>Your vote. Your voice.</h1><p class="intro">A secure and verifiable voting experience.</p>
+ <div class="card" style="margin-top:26px"><div class="row"><div class="eyebrow">Current election</div><span class="badge" id="phase">● LOADING</span></div>
+  <div class="election-title">Student Council Elections 2026</div><p class="muted small" style="margin:0">General election · Institutional voting</p><div class="divider"></div>
+  <div class="grid"><div class="stat"><div class="eyebrow">Candidates</div><div class="value" id="st-c">–</div></div><div class="stat"><div class="eyebrow">Ballots recorded</div><div class="value" id="st-b">–</div></div><div class="stat"><div class="eyebrow">Results</div><div class="value" id="st-r">–</div></div></div></div>
+ <div class="card" style="margin-top:16px"><div class="eyebrow">Choose account type</div><p class="small muted">Sign in with an email one-time code. New here? You will be asked to register after verifying.</p>
+  <div class="row" style="justify-content:flex-start"><button class="btn" data-act="pickRole" data-role="voter">I'm a Voter →</button><button class="btn secondary" data-act="pickRole" data-role="candidate">I'm a Candidate →</button><button class="btn secondary" data-act="pickRole" data-role="admin">I'm an Admin →</button></div></div>
+ <p class="tiny muted" style="margin-top:18px">Ballots are encrypted in your browser. Your identity and your ballot are never linked on the server.</p>
+</section>
+<section id="auth" class="hidden"><div class="eyebrow" id="auth-eyebrow">Identity & access</div><h1 id="auth-title">Sign in</h1>
+ <div class="card" style="margin-top:22px"><div class="eyebrow">Step 01 / Email verification</div>
+  <div id="a1"><label for="a-email">Email address</label><input class="field" id="a-email" type="email" placeholder="you@university.edu"><button class="btn" data-act="sendOtp" style="margin-top:14px">Send verification code</button></div>
+  <div id="a2" class="hidden"><label for="a-otp">Verification code</label><input class="field" id="a-otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"><p class="tiny muted">Demo: the code is printed in the server console.</p><button class="btn" data-act="verifyOtp" style="margin-top:12px">Verify and continue →</button></div>
+  <div id="a-msg"></div></div></section>
+<section id="voter" class="hidden"><div id="voter-body"></div></section>
+<section id="admin" class="hidden"><div id="admin-body"></div></section>
+<section id="candidate" class="hidden"><div id="cand-body"></div></section>
+<section id="audit" class="hidden"><div class="eyebrow">Public accountability / Ledger</div><h1>Audit &amp; results</h1><p class="intro">Every recorded ballot is public, encrypted, and hash-chained. Individual choices are never shown.</p><div id="audit-body" style="margin-top:22px"></div></section>
+<section id="verify" class="hidden"><div class="eyebrow">Independent verification</div><h1>Verify the process.</h1><p class="intro">A transparent election should let observers check the integrity of the count.</p>
+ <div class="card" style="margin-top:25px"><div class="eyebrow">Verification checklist</div>
+  <div class="table-row"><b>✓ &nbsp; Eligibility enforcement</b><p class="small muted">Each eligible voter should receive no more than one authorization.</p></div>
+  <div class="table-row"><b>✓ &nbsp; Ballot confidentiality</b><p class="small muted">Individual choices should not be exposed to observers or administrators.</p></div>
+  <div class="table-row"><b>✓ &nbsp; Record integrity</b><p class="small muted">Cryptographic commitments should make unauthorized changes detectable.</p></div>
+  <div class="table-row"><b>✓ &nbsp; Verifiable tally</b><p class="small muted">Observers should be able to verify the tally using public proofs.</p></div>
+ </div>
+ <div class="card" style="margin-top:15px"><div class="eyebrow">Cryptographic design notes</div><h2 style="font-size:23px;margin-top:18px">Blind signatures</h2><p class="small muted">Separate voter eligibility from ballot submission. An authorization can be issued without revealing the eventual ballot contents to the identity service.</p><h2 style="font-size:23px;margin-top:18px">Homomorphic encryption / ZK proofs</h2><p class="small muted">Support tallying encrypted ballots and proving the tally is valid without revealing individual selections.</p><h2 style="font-size:23px;margin-top:18px">SHA-256 and Merkle trees</h2><p class="small muted">Provide cryptographic hashes and tamper-evident commitments. Hashing alone does not encrypt a vote.</p></div>
+</section></main></div>
+<footer><span>CIVIC / TRUST THROUGH VERIFIABILITY</span><span>Prototype · Not for real elections</span></footer>
+<script src="crypto.js"></script><script src="app.js"></script></body></html>
